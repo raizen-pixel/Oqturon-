@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090c">
+<title>Oqturon Imperiyasi — Rasmiy portal</title>
+<style>
+:root{--bg:#09090c;--panel:#131318;--panel2:#1b1718;--red:#a51627;--red2:#d3293d;--gold:#d9b86f;--gold2:#f0d99e;--ink:#f4efe5;--muted:#b9b1a5;--line:#51412b;--blue:#142b38}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3a2020 0,transparent 42%),var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}a{color:inherit}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.topline{height:4px;background:linear-gradient(90deg,#fff 0 33.33%,#bd172c 33.33% 66.66%,#050505 66.66%)}
+header{padding:28px 0 25px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#0b0b0e,#211014 52%,#0b0b0e)}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,66px);letter-spacing:.07em;margin:12px 0 3px;font-weight:500;text-shadow:0 3px 22px #9d682c66}
+.motto{color:var(--gold2);font-size:clamp(15px,2vw,20px);font-style:italic}
+.flag{width:180px;height:82px;margin:20px auto 0;border:1px solid #b99b60;box-shadow:0 8px 28px #000;display:flex;flex-direction:column}
+.flag i{display:block;flex:1}.flag .fwhite{background:#fff}.flag .fred{background:#c7192d}.flag .fblack{background:#050505}
+nav{position:sticky;top:0;z-index:10;background:#0b0b0ef2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:10px 0}
+nav a{font:12px Arial,sans-serif;text-decoration:none;color:#e8d6ad;padding:9px 12px;border:1px solid transparent;border-radius:20px}
+nav a:hover{border-color:var(--gold);background:#251b17}
+main{padding:28px 0 50px}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;align-items:stretch}
+.heroText,.heroSeal,.card{background:linear-gradient(145deg,#1b191b,#101014);border:1px solid var(--line);border-radius:15px}
+.heroText{padding:clamp(20px,4vw,38px);display:flex;flex-direction:column;justify-content:center;min-height:230px}
+h2{font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--gold);margin:0 0 15px}
+h3{font-size:18px;font-weight:500;color:var(--gold2);margin:0 0 10px}
+p{line-height:1.65;color:#d1c9bd;margin:7px 0}
+.heroText .lead{font-size:clamp(16px,2vw,19px)}
+.heroSeal{display:grid;place-items:center;padding:20px;text-align:center;background:radial-gradient(circle,#3a1b1e,#111116 70%)}
+.crest{width:150px;height:150px;border:3px double var(--gold);border-radius:48% 48% 44% 44%;display:grid;place-items:center;background:linear-gradient(145deg,#7d1723,#130d11);box-shadow:0 0 35px #d2a14b22;font-size:64px}
+.crestCaption{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+.stat{padding:17px 14px;border:1px solid var(--line);border-radius:12px;background:#121217}
+.stat strong{display:block;font-size:clamp(20px,3vw,28px);color:var(--gold2);font-weight:500}
+.stat span{font:11px Arial,sans-serif;color:var(--muted)}
+.section{margin-top:38px;scroll-margin-top:78px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:14px}
+.sectionHead p{font:12px Arial,sans-serif;color:var(--muted);margin:0}
+.card{padding:20px}
+.mapLayout{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}
+.mapPanel{padding:14px;border-radius:14px;background:linear-gradient(145deg,#10232d,#0b141c);border:1px solid #3e5964}
+.mapHint{font:12px Arial,sans-serif;color:#b9cbd0;margin:0 0 10px}
+.mapSvg{width:100%;height:auto;display:block}
+.region{cursor:pointer;stroke:#e0b66a;stroke-width:2;transition:.18s;fill:#741c29}
+.region:nth-of-type(3n){fill:#541721}.region:nth-of-type(3n+1){fill:#8a202d}
+.region:hover,.region.selected{fill:#c23a42;stroke:#fff0bb;stroke-width:4;filter:drop-shadow(0 0 6px #e7b967)}
+.regionLabel{font: bold 12px Arial,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.capitalDot{fill:#f6d36e;stroke:#fff4ce;stroke-width:2}
+.mapSide{display:flex;flex-direction:column;gap:12px}
+.detailBox{min-height:170px}
+.detailBox .big{font-size:24px;color:var(--gold2);margin:6px 0}
+.miniStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.miniStats div{padding:10px;background:#0d0d11;border:1px solid #3e3326;border-radius:8px}
+.miniStats b{display:block;color:var(--gold);font-size:16px}.miniStats small{font:11px Arial,sans-serif;color:var(--muted)}
+.provinceList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.provBtn{border:1px solid #5d3c32;background:#201317;color:#f1e7d8;border-radius:9px;padding:11px;text-align:left;cursor:pointer;font:13px Georgia}
+.provBtn span{display:block;color:#d8b879;font:11px Arial,sans-serif;margin-top:5px}.provBtn.active,.provBtn:hover{border-color:var(--gold);background:#4a1920}
+.capitalBtn{border-color:var(--gold);background:#3c2b13}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dataList{padding-left:20px;line-height:1.85;color:#ddd4c6;margin:8px 0}
+.symbolRow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #342c25}
+.symbolRow:last-child{border:0}.symbolIcon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#30151a;color:var(--gold);font-size:22px;flex:none}
+.symbolRow b{display:block;color:#f1d69b}.symbolRow small{display:block;color:var(--muted);font:12px Arial,sans-serif;line-height:1.5;margin-top:3px}
+.colorStrip{display:flex;height:28px;border:1px solid #9b8051;border-radius:5px;overflow:hidden;margin:12px 0}.colorStrip i{flex:1}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 9px;border-bottom:1px solid #393027;text-align:left}th{color:var(--gold);font-weight:500}td:last-child,th:last-child{text-align:right}.tableWrap{overflow-x:auto}
+.note{font:12px Arial,sans-serif;color:#a9a092;line-height:1.6;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:25px 16px;text-align:center;color:#a99b82;font:12px Arial,sans-serif;letter-spacing:.06em}
+@media(max-width:760px){.hero,.mapLayout,.two{grid-template-columns:1fr}.heroSeal{min-height:190px}.stats{grid-template-columns:repeat(2,1fr)}.provinceList{grid-template-columns:repeat(2,1fr)}.sectionHead{display:block}.sectionHead p{margin-top:6px}}
+@media(max-width:390px){.provinceList{grid-template-columns:1fr 1fr}.card{padding:14px}nav a{padding:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="wrap">
+  <div class="kicker">Valteron sayyorasidagi mustaqil davlat</div>
+  <h1>OQTURON IMPERIYASI</h1>
+  <div class="motto">“Qudrat va adolat”</div>
+  <div class="flag" role="img" aria-label="Oq, qizil va qora rangli bayroq"><i class="fwhite"></i><i class="fred"></i><i class="fblack"></i></div>
+ </div>
+</header>
+<nav><div class="wrap navinner">
+ <a href="#davlat">Davlat</a><a href="#xarita">Xarita</a><a href="#viloyatlar">Viloyatlar</a><a href="#ramzlar">Ramzlar</a><a href="#boshqaruv">Boshqaruv</a><a href="#mudofaa">Harbiy tizim</a><a href="#valteron">Valteron</a>
+</div></nav>
+<main class="wrap">
+<section id="davlat">
+ <div class="hero">
+  <div class="heroText"><div class="kicker">Rasmiy davlat portali</div><h2 style="margin-top:12px">Oqturon — qudrat va adolat timsoli</h2><p class="lead">Oqturon Imperiyasi — Valteron sayyorasining chapdagi katta qit’asining shimoliy qismida joylashgan xayoliy davlat. Davlatning markazi — Oqtur shahri.</p></div>
+  <div class="heroSeal"><div class="crest" aria-label="Sher va quyosh ramzi">🦁☀️</div><div class="crestCaption">DAVLAT GERBI RAMZI</div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>676 900</strong><span>Hudud · km²</span></div>
+  <div class="stat"><strong>75 mln</strong><span>Umumiy aholi</span></div>
+  <div class="stat"><strong>12</strong><span>Viloyatlar soni</span></div>
+  <div class="stat"><strong>Oqtur</strong><span>Poytaxt · 5 mln aholi</span></div>
+ </div>
+</section>
+<section class="section" id="xarita">
+ <div class="sectionHead"><h2>Davlat xaritasi</h2><p>Viloyatni tanlang — ma’lumoti yon tomonda ochiladi.</p></div>
+ <div class="mapLayout">
+  <div class="mapPanel">
+   <p class="mapHint">Oqturonning shimoliy qit’adagi hududi — viloyatlar bo‘yicha sxematik ko‘rinish.</p>
+   <svg class="mapSvg" viewBox="0 0 720 440" role="img" aria-label="Oqturonning 12 viloyatdan iborat sxematik xaritasi">
+    <defs><linearGradient id="land" x2="0" y2="1"><stop stop-color="#b68c5a"/><stop offset="1" stop-color="#70533c"/></linearGradient></defs>
+    <path d="M45 105 Q100 35 205 52 L285 25 390 58 500 38 645 90 680 185 630 285 535 330 430 365 300 345 180 380 70 300 25 200Z" fill="url(#land)" stroke="#e0c18a" stroke-width="5"/>
+    <g id="regions">
+     <path class="region" data-id="0" d="M75 112 L190 68 205 160 145 205 55 190Z"/><path class="region" data-id="1" d="M190 68 L300 45 315 155 205 160Z"/>
+     <path class="region" data-id="2" d="M300 45 L410 65 425 165 315 155Z"/><path class="region" data-id="3" d="M410 65 L535 58 560 175 425 165Z"/>
+     <path class="region" data-id="4" d="M55 190 L145 205 175 300 80 305 30 240Z"/><path class="region" data-id="5" d="M145 205 L255 190 265 300 175 300Z"/>
+     <path class="region" data-id="6" d="M255 190 L365 180 375 300 265 300Z"/><path class="region" data-id="7" d="M365 180 L485 190 475 305 375 300Z"/>
+     <path class="region" data-id="8" d="M485 190 L610 185 625 275 475 305Z"/><path class="region" data-id="9" d="M80 305 L175 300 210 360 115 365Z"/>
+     <path class="region" data-id="10" d="M175 300 L265 300 300 350 210 360Z"/><path class="region" data-id="11" d="M375 300 L475 305 535 330 430 365 300 350 265 300Z"/>
+    </g>
+    <g class="regionLabel"><text x="130" y="135">Zarafshon</text><text x="252" y="112">Temuriston</text><text x="360" y="112">Nurkent</text><text x="490" y="125">Sharqiy Oqtur</text><text x="99" y="250">G‘arbiy Oqtur</text><text x="208" y="250">Ko‘histon</text><text x="318" y="250">Navro‘z</text><text x="420" y="250">Arslonobod</text><text x="552" y="240">Bunyodkor</text><text x="145" y="337">Sarbon</text><text x="240" y="330">Qoratepa</text><text x="410" y="333">Oltintepa</text></g>
+    <circle class="capitalDot" cx="345" cy="185" r="9"/><text x="345" y="173" text-anchor="middle" fill="#fff1bd" font-size="14" font-weight="bold">★ OQTUR</text>
+   </svg>
+   <p class="note">Eslatma: bu — hududiy joylashuvni ko‘rsatadigan sxematik xarita; aniq geografik chegaralar hali alohida tasdiqlanmagan.</p>
+  </div>
+  <aside class="mapSide">
+   <div class="card detailBox" id="detail" aria-live="polite"><h3>Oqturon hududi</h3><div class="big">12 viloyat + poytaxt</div><p>Viloyat xaritadagi hudud yoki ro‘yxatdagi nom ustiga bosilganda tafsilotlar shu yerda ko‘rinadi.</p></div>
+   <div class="card"><h3>Hududiy hisob</h3><div class="miniStats"><div><b>70 mln</b><small>12 viloyat aholisi</small></div><div><b>5 mln</b><small>Oqtur aholisi</small></div></div></div>
+  </aside>
+ </div>
+</section>
+<section class="section" id="viloyatlar">
+ <div class="sectionHead"><h2>12 viloyat ro‘yxati</h2><p>Ko‘rsatilgan aholi sonlari — million kishi.</p></div>
+ <div class="card">
+  <div class="provinceList" id="provinceList"></div>
+  <div class="tableWrap" style="margin-top:18px"><table><thead><tr><th>№</th><th>Viloyat</th><th>Aholisi</th></tr></thead><tbody id="provinceTable"></tbody><tfoot><tr><th colspan="2">Viloyatlar jami</th><th>70 mln</th></tr></tfoot></table></div>
+  <p class="note">Oqtur poytaxti viloyatlardan alohida ma’muriy hudud hisoblanadi va uning 5 million aholisi viloyatlar jami hisobiga kirmaydi.</p>
+ </div>
+</section>
+<section class="section two">
+ <div class="card" id="ramzlar"><h2>Davlat ramzlari</h2>
+  <div class="symbolRow"><div class="symbolIcon">⚑</div><div><b>Davlat bayrog‘i</b><small>Uch gorizontal rang: yuqorida oq, o‘rtada qizil, pastda qora. Bayroqda sher yoki quyosh tasviri yo‘q.</small><div class="colorStrip"><i style="background:white"></i><i style="background:#c7192d"></i><i style="background:#050505"></i></div></div></div>
+  <div class="symbolRow"><div class="symbolIcon">🦁</div><div><b>Davlat gerbi</b><small>Sher va quyosh tasviri; qizil-qora ranglar asosiy bezak sifatida.</small></div></div>
+  <div class="symbolRow"><div class="symbolIcon">✦</div><div><b>Davlat shiori</b><small>“Qudrat va adolat”.</small></div></div>
+ </div>
+ <div class="card" id="boshqaruv"><h2>Davlat boshqaruvi</h2>
+  <ul class="dataList">
+   <li>Davlat shakli — imperiya.</li><li>Davlat rahbari — Imperator.</li>
+   <li>Imperator vorisni belgilaydi.</li><li>Ikki palatali parlament.</li>
+   <li>Parlament vakolat muddati — 4 yil.</li><li>Bosh vazir Imperator tomonidan tayinlanadi va parlament tasdig‘idan o‘tadi.</li>
+   <li>Viloyat hokimlari xalq tomonidan saylanadi.</li><li>Fuqarolar huquqlari Konstitutsiya bilan himoyalanadi.</li>
+  </ul>
+ </div>
+</section>
+<section class="section two" id="mudofaa">
+ <div class="card"><h2>Qurolli kuchlar</h2>
+  <div class="symbolRow"><div class="symbolIcon">🔥</div><div><b>Havo kuchlari — Qizil Qaqnus</b><small>Havo kuchlarining tasdiqlangan ramzi.</small></div></div>
+  <div class="symbolRow"><div class="symbolIcon">🐋</div><div><b>Dengiz kuchlari — Qora Kasadka</b><small>Dengiz kuchlarining tasdiqlangan ramzi.</small></div></div>
+  <div class="symbolRow"><div class="symbolIcon">🛡</div><div><b>Quruqlik qo‘shinlari</b><small>Qora Arslon · Temir Bo‘ri · Qora Ajdar · Temir Qalqon · Qizil Feniks.</small></div></div>
+  <p class="note">Harbiy ramzlar va formalar konseptual dizayn sifatida belgilangan.</p>
+ </div>
+ <div class="card" id="valteron"><h2>Valteron sayyorasi</h2>
+  <p>Oqturon joylashgan xayoliy sayyora nomi — <b style="color:var(--gold2)">Valteron</b>.</p>
+  <ul class="dataList"><li>Valteron Yer sayyorasidan ikki baravar katta.</li><li>Oqturon chapdagi katta qit’aning shimoliy qismida joylashadi.</li><li>Oqtur — Oqturon Imperiyasining poytaxti.</li></ul>
+  <p class="note">Sayyoraning boshqa geografik va siyosiy tafsilotlari hali belgilanmagan.</p>
+ </div>
+</section>
+</main>
+<footer>OQTURON IMPERIYASI · VALTERON · “QUDRAT VA ADOLAT”<br><span style="display:block;margin-top:8px">Xayoliy davlat loyihasi · Rasmiy portal konsepti</span></footer>
+<script>
+const data=[
+{name:"Zarafshon",pop:8},{name:"Temuriston",pop:7},{name:"Nurkent",pop:6.5},{name:"Sharqiy Oqtur",pop:6},
+{name:"G‘arbiy Oqtur",pop:6},{name:"Ko‘histon",pop:5.5},{name:"Navro‘z",pop:5.5},{name:"Arslonobod",pop:5},
+{name:"Bunyodkor",pop:5},{name:"Sarbon",pop:4.5},{name:"Qoratepa",pop:4.5},{name:"Oltintepa",pop:6.5}
+];
+const fmt=n=>String(n).replace('.',',');
+const detail=document.getElementById('detail');
+function selectProvince(i){
+ document.querySelectorAll('.region').forEach(x=>x.classList.toggle('selected',Number(x.dataset.id)===i));
+ document.querySelectorAll('.provBtn').forEach(x=>x.classList.toggle('active',Number(x.dataset.id)===i));
+ const p=data[i];
+ detail.innerHTML=`<h3>${i+1}-viloyat</h3><div class="big">${p.name}</div><p>Aholisi: <b style="color:#f0d99e">${fmt(p.pop)} million kishi</b>.</p><p>Ma’muriy maqomi: viloyat. Hokimi xalq tomonidan saylanadi.</p>`;
+}
+document.querySelectorAll('.region').forEach(el=>el.addEventListener('click',()=>selectProvince(Number(el.dataset.id))));
+const list=document.getElementById('provinceList'),tbody=document.getElementById('provinceTable');
+data.forEach((p,i)=>{
+ const b=document.createElement('button');b.className='provBtn';b.dataset.id=i;b.innerHTML=`${i+1}. ${p.name}<span>${fmt(p.pop)} mln aholi</span>`;b.addEventListener('click',()=>selectProvince(i));list.appendChild(b);
+ const tr=document.createElement('tr');tr.innerHTML=`<td>${i+1}</td><td>${p.name}</td><td>${fmt(p.pop)} mln</td>`;tbody.appendChild(tr);
+});
+const cap=document.createElement('button');cap.className='provBtn capitalBtn';cap.innerHTML='★ Oqtur — poytaxt<span>5 mln aholi · alohida hudud</span>';
+cap.addEventListener('click',()=>{document.querySelectorAll('.region,.provBtn').forEach(x=>x.classList.remove('selected','active'));cap.classList.add('active');detail.innerHTML='<h3>Poytaxt</h3><div class="big">★ Oqtur</div><p>Aholisi: <b style="color:#f0d99e">5 million kishi</b>.</p><p>Oqtur 12 viloyatdan alohida ma’muriy hudud hisoblanadi.</p>';});
+list.prepend(cap);
+</script>
+</body>
+</html>
